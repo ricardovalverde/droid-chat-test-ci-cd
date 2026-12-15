@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.net.Uri
+import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -21,23 +22,23 @@ class ImageCompressorImpl @Inject constructor(
      * Função para comprimir e redimensionar uma imagem a partir de um Uri.
      * Esta função é suspensa para suportar coroutines.
      *
-     * @param imageUri Uri da imagem a ser comprimida e redimensionada.
+     * @param imagePath Uri da imagem a ser comprimida e redimensionada.
      * @param quality Qualidade desejada para compressão (1-100). Recomenda-se entre 70 e 85.
      * @param maxWidth Largura máxima para redimensionamento (opcional).
      * @param maxHeight Altura máxima para redimensionamento (opcional).
      * @return File Arquivo comprimido e redimensionado.
      */
     override suspend fun compressAndResizeImage(
-        imageUri: Uri,
+        imagePath: String,
         quality: Int,
         maxWidth: Int,
         maxHeight: Int,
     ): File = withContext(Dispatchers.IO) {
         // Carrega o Bitmap a partir do Uri
-        val originalBitmap = uriToBitmap(context, imageUri)
+        val originalBitmap = uriToBitmap(context, imagePath.toUri())
             ?.let { bitmap ->
                 // Ajusta a orientação do bitmap antes de redimensionar
-                adjustBitmapOrientation(context, imageUri, bitmap)
+                adjustBitmapOrientation(context, imagePath.toUri(), bitmap)
             } ?: throw IllegalArgumentException("Imagem não encontrada")
 
         // Redimensiona a imagem, se necessário

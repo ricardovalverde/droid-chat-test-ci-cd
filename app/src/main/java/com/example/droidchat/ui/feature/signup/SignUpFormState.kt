@@ -1,10 +1,9 @@
 package com.example.droidchat.ui.feature.signup
 
-import android.net.Uri
 import androidx.annotation.StringRes
 
 data class SignUpFormState(
-    val profilePictureUri: Uri? = null,
+    val profilePicturePath: String? = null,
     val firstName: String = "",
     @StringRes
     val firstNameError: Int? = null,

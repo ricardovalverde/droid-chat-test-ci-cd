@@ -1,9 +1,7 @@
 package com.example.droidchat.ui.feature.signup
 
-import android.net.Uri
-
 sealed interface SignUpFormEvent {
-    data class ProfilePhotoUriChanged(val uri: Uri?) : SignUpFormEvent
+    data class ProfilePhotoPathChanged(val path: String?) : SignUpFormEvent
     data class FirstNameChanged(val firstName: String) : SignUpFormEvent
     data class LastNameChanged(val lastName: String) : SignUpFormEvent
     data class EmailChanged(val email: String) : SignUpFormEvent

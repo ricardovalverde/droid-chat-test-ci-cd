@@ -6,3 +6,5 @@ object PasswordValidator {
         return value.length >= 8 && value.any { it.isDigit() } && value.any { it.isLetter() }
     }
 }
+
+//TODO implementar testes para a classe EmailValidator
